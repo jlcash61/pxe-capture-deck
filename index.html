@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PXE Capture Deck</title>
+  <style>
+    body { font-family: sans-serif; background:#111; color:#eee; }
+    #input { width:100%; padding:10px; }
+    #cards { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+    .card { background:#222; padding:10px; border-radius:8px; width:200px; }
+  </style>
+</head>
+<body>
+  <h2>Capture Deck</h2>
+  <input id="input" placeholder="Type something and hit enter" />
+  <div id="cards"></div>
+
+  <script>
+    const input = document.getElementById('input');
+    const cards = document.getElementById('cards');
+
+    const state = JSON.parse(localStorage.getItem('cards')||'[]');
+
+    function render(){
+      cards.innerHTML='';
+      state.forEach((c,i)=>{
+        const el=document.createElement('div');
+        el.className='card';
+        el.textContent=c;
+        el.onclick=()=>{ state.splice(i,1); save(); };
+        cards.appendChild(el);
+      });
+    }
+
+    function save(){
+      localStorage.setItem('cards',JSON.stringify(state));
+      render();
+    }
+
+    input.addEventListener('keydown',e=>{
+      if(e.key==='Enter'){
+        state.push(input.value);
+        input.value='';
+        save();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
